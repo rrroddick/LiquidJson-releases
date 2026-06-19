@@ -6,7 +6,7 @@
 
 **A blazing-fast desktop app for exploring large JSON files.**
 
-[![Version](https://img.shields.io/github/v/release/rrroddick/LiquidJson-releases?style=flat-square&color=violet&label=version)](https://github.com/rrroddick/LiquidJson-releases/releases/latest)
+[![Version](https://img.shields.io/github/v/release/rrroddick/LiquidJson-releases?style=flat-square&color=blue&label=version)](https://github.com/rrroddick/LiquidJson-releases/releases/latest)
 [![Tauri](https://img.shields.io/badge/Tauri-2-blue?style=flat-square&logo=tauri)](https://tauri.app)
 [![Rust](https://img.shields.io/badge/Rust-1.77+-orange?style=flat-square&logo=rust)](https://www.rust-lang.org)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)](https://react.dev)
@@ -29,7 +29,7 @@
 | 📦 **Huge file support** | Handles big files without breaking a sweat |
 | 🧾 **JSON & NDJSON** | Opens standard JSON plus NDJSON / JSON Lines (`.ndjson`, `.jsonl`) — auto-detected, with each record shown as an item of the root array |
 | 🖥️ **60 fps scrolling** | Virtual DOM — only ~40 rows rendered at any time, no matter how large the file |
-| 🔍 **Instant search** | Search keys and values in real time, navigate results with ←/→ arrows |
+| 🔍 **Instant search** | Search keys and values in real time, navigate matches with `Enter` or the ← / → buttons |
 | 🎯 **Scoped search** | Restrict matching to keys only, values only, or both (`k:v` chip) |
 | 🌳 **Filter view** | Switch results to a tree pruned to matches, their ancestors, and the containing object's other fields — see hits in context |
 | 🧬 **Regex search** | Toggle `.*` to match keys and values with case-insensitive regular expressions |
@@ -38,16 +38,19 @@
 | ✏️ **Edit & save** | Edit any leaf value or object key in place, then **Save** / **Save As** to disk |
 | ➕ **Add & edit nodes** | Right-click a container → **Add field… / Add item…** to insert a scalar, an empty `{}` / `[]`, or a whole nested object/array; the same goes for editing a value |
 | 🗑️ **Delete nodes** | Right-click → **Delete** to remove a node and its whole subtree (with a confirm) |
+| ↩️ **Undo / redo** | Reverse or re-apply any edit — value, key, add, delete, multi-delete — with `⌘/Ctrl+Z` and `⇧⌘/Ctrl+Z` (or the toolbar buttons) |
 | 📤 **Export as JSON** | Right-click any node to save that subtree to a `.json` file (streamed straight to disk) |
 | 📂 **Recent files** | Quick access to the last 8 opened files |
+| 🪟 **Multiple windows** | Open a second file side by side with **New window** (`⌘/Ctrl+N` or the toolbar button) — each window is fully independent |
 | ⌨️ **Full keyboard navigation** | Arrow keys, Enter, Space, Home/End — no mouse needed |
 | 🖱️ **Context menu** | Right-click for edit value, delete, expand/collapse subtree, copy options, export, show details |
 | 📐 **Detail panel** | Resizable side panel showing type, path, depth, children and full value; follows the node you click while open |
 | 📎 **Paste to open** | Paste any JSON directly from the clipboard — no file needed |
 | 🗂️ **Drag & drop** | Drop a `.json`, `.ndjson` or `.jsonl` file anywhere on the window to open it |
-| 🎨 **Liquid Glass UI** | Apple-inspired frosted glass interface with smooth animations |
-| 🌗 **Light / dark / system** | Switch theme manually or follow the OS — your choice is remembered |
-| 💧 **Toggle liquid glow** | Turn the pointer-reactive glass glow on/off from the toolbar — your choice is remembered |
+| 🎨 **8 design themes** | Liquid Glass · Glass · Material 3 · Fluent · Adwaita · Terminal · Pixel Art · Paper — pick the whole look from the Appearance menu |
+| 🌗 **Light / dark / system** | Switch mode manually or follow the OS — your choice is remembered |
+| 🌈 **Colour styles** | Five palettes — water, forest, sunset, orchid, graphite — re-skin the accent & syntax colours across every theme |
+| ♿ **Reduce motion & effects** | One accessibility toggle disables the animations and cursor glow |
 | 🔄 **Auto-update** | Checks GitHub Releases on launch and installs new signed versions in the background, then relaunches |
 
 ---
@@ -74,6 +77,7 @@ After the first install, the app **updates itself**: on launch it checks for a n
 - NDJSON / JSON Lines is **auto-detected** (from any source, paste included) — each line becomes an item of the root array
 - Or **paste JSON** directly from the clipboard (`Cmd+V` / `Ctrl+V`)
 - Or pick from **Recent files** (clock icon)
+- Open a **second window** to view two files side by side — the **New window** button or `⌘/Ctrl+N` (each window is fully independent)
 
 ### Navigating the tree
 
@@ -85,6 +89,7 @@ After the first install, the app **updates itself**: on launch it checks for a n
 | Collapse node | `←` or `Enter` |
 | Show detail panel | `Space` |
 | Add / remove from multi-selection | `Cmd`/`Ctrl` + click |
+| Undo / redo edit | `⌘/Ctrl+Z` / `⇧⌘/Ctrl+Z` (or `Ctrl+Y`) |
 | First / last row | `Home` / `End` |
 
 ### Searching
@@ -92,8 +97,8 @@ After the first install, the app **updates itself**: on launch it checks for a n
 | Action | Shortcut |
 |---|---|
 | Focus search bar | `Cmd+F` / `Ctrl+F` |
-| Next result | `Enter` |
-| Previous result | `Shift+Enter` (or ← button) |
+| Next result | `Enter` (or → button) |
+| Previous result | ← button |
 | Toggle regex | `.*` button in the search bar |
 | Clear search | `Escape` |
 
@@ -106,14 +111,26 @@ Regex is case-insensitive; an invalid pattern shows a red border while you type.
 
 - Open the **detail panel** for a node (`Space`, "Show details", or "Edit value…" from the context menu).
 - Click the **pencil** next to the value to edit any node — a leaf *or* a whole object/array (its JSON is prefilled); type any JSON value and press `⌘/Ctrl+Enter` to save, `Esc` to cancel. The pencil next to the key renames an object member.
-- **Delete** a node and its whole subtree from the context menu (with a confirm). It can't be undone except by reloading the file — your changes only hit disk when you **Save**.
+- **Delete** a node and its whole subtree from the context menu (with a confirm). Changed your mind? **Undo** (`⌘/Ctrl+Z`) reverses any edit — value, key, add, delete, even a multi-delete in one step — and **Redo** (`⇧⌘/Ctrl+Z` or `Ctrl+Y`) re-applies it; the toolbar buttons do the same. Your changes only hit disk when you **Save**.
 - A **dot** on the **Save** button marks unsaved edits. Use **Save** to write back to the open file, or **Save As…** to choose a new path (also used for pasted JSON). Saving streams straight to disk.
 - ⚠️ Saving reformats the file (pretty-printed, 2-space indent).
 
 ### Appearance
 
-- **Theme** — cycle **light → dark → system** with the sun/moon/monitor button in the toolbar. "System" follows the OS live; your choice is remembered.
-- **Liquid glow** — toggle the pointer-reactive glass highlight with the **💧 droplet** button. On by default and remembered between sessions.
+Everything lives in the **Appearance menu** — the palette button at the toolbar's right end. Every choice is remembered between sessions.
+
+- **Theme** (design language) — eight looks:
+  - **Liquid Glass** — the real desktop shows, blurred, through the window (default).
+  - **Glass** — frosted glass over an in-app wallpaper.
+  - **Material 3 Expressive** — opaque tonal surfaces with elevation shadows.
+  - **Fluent** — Windows 11 acrylic/mica, neutral, with a cursor reveal edge.
+  - **Adwaita** — flat, neutral GNOME look.
+  - **Terminal** — phosphor-on-black, monospace, always dark.
+  - **Pixel Art** — retro 8-bit: hard edges, solid borders, offset shadows.
+  - **Paper** — a warm, calm reading surface (warm sepia in dark mode).
+- **Colour** — five palettes (**water · forest · sunset · orchid · graphite**) re-skin the accent and syntax colours under every theme (Terminal turns the phosphor that colour too).
+- **Mode** — **light · dark · system**; "System" follows the OS live. (Terminal is always dark.)
+- **Accessibility** — **Reduce motion & effects** turns off the animations and the cursor glow.
 
 ### Context menu (right-click)
 
@@ -229,7 +246,7 @@ Issues and pull requests are welcome. Please open an issue first to discuss majo
 | 📦 **Supporto per file grandi** | Nessun limite pratico alle dimensioni del file |
 | 🧾 **JSON e NDJSON** | Apre JSON standard più NDJSON / JSON Lines (`.ndjson`, `.jsonl`) — rilevati automaticamente, con ogni record mostrato come elemento dell'array radice |
 | 🖥️ **Scroll a 60 fps** | DOM virtuale — solo ~40 righe renderizzate contemporaneamente |
-| 🔍 **Ricerca istantanea** | Cerca chiavi e valori in tempo reale, naviga i risultati con le frecce |
+| 🔍 **Ricerca istantanea** | Cerca chiavi e valori in tempo reale, naviga i risultati con `Invio` o i pulsanti ← / → |
 | 🎯 **Ricerca per ambito** | Limita il match alle sole chiavi, ai soli valori, o a entrambi (chip `k:v`) |
 | 🌳 **Vista filtrata** | Mostra i risultati come albero ridotto ai match, ai loro antenati e agli altri campi dell'oggetto che li contiene — risultati nel contesto |
 | 🧬 **Ricerca regex** | Attiva `.*` per cercare chiavi e valori con espressioni regolari (case-insensitive) |
@@ -238,16 +255,19 @@ Issues and pull requests are welcome. Please open an issue first to discuss majo
 | ✏️ **Modifica e salva** | Modifica il valore di una foglia o la chiave di un oggetto, poi **Salva** / **Salva con nome** su disco |
 | ➕ **Aggiungi e modifica nodi** | Tasto destro su un container → **Add field… / Add item…** per inserire uno scalare, un `{}` / `[]` vuoto o un intero oggetto/array annidato; lo stesso vale modificando un valore |
 | 🗑️ **Elimina nodi** | Tasto destro → **Delete** per rimuovere un nodo e tutto il suo sottoalbero (con conferma) |
+| ↩️ **Annulla / ripristina** | Annulla o ri-applica qualunque modifica — valore, chiave, aggiunta, eliminazione, eliminazione multipla — con `⌘/Ctrl+Z` e `⇧⌘/Ctrl+Z` (o i pulsanti in toolbar) |
 | 📤 **Esporta in JSON** | Tasto destro su un nodo per salvarne il sottoalbero in un file `.json` (scritto in streaming su disco) |
 | 📂 **File recenti** | Accesso rapido agli ultimi 8 file aperti |
+| 🪟 **Finestre multiple** | Apri un secondo file affiancato con **New window** (`⌘/Ctrl+N` o il pulsante in toolbar) — ogni finestra è del tutto indipendente |
 | ⌨️ **Navigazione da tastiera** | Frecce, Invio, Spazio, Home/End |
 | 🖱️ **Menu contestuale** | Tasto destro per modificare il valore, eliminare, espandere/comprimere sottoalberi, copiare, esportare, mostrare dettagli |
 | 📐 **Pannello dettagli** | Pannello laterale ridimensionabile con tipo, percorso, profondità, figli e valore completo; mentre è aperto segue il nodo che clicchi |
 | 📎 **Incolla per aprire** | Incolla qualsiasi JSON dagli appunti — senza bisogno di un file |
 | 🗂️ **Drag & drop** | Trascina un file `.json`, `.ndjson` o `.jsonl` in qualsiasi punto della finestra per aprirlo |
-| 🎨 **UI Liquid Glass** | Interfaccia in stile frosted glass ispirata ad Apple |
-| 🌗 **Chiaro / scuro / sistema** | Cambia tema manualmente o segui l'OS — la scelta viene ricordata |
-| 💧 **Interruttore liquid glow** | Attiva/disattiva il bagliore del vetro reattivo al cursore dalla toolbar — la scelta viene ricordata |
+| 🎨 **8 temi grafici** | Liquid Glass · Glass · Material 3 · Fluent · Adwaita · Terminal · Pixel Art · Paper — scegli tutto l'aspetto dal menu Aspetto |
+| 🌗 **Chiaro / scuro / sistema** | Cambia modalità manualmente o segui l'OS — la scelta viene ricordata |
+| 🌈 **Stili colore** | Cinque palette — water, forest, sunset, orchid, graphite — ricolorano l'accento e i colori della sintassi su ogni tema |
+| ♿ **Riduci movimento ed effetti** | Un interruttore di accessibilità disattiva animazioni e bagliore del cursore |
 | 🔄 **Aggiornamento automatico** | All'avvio controlla le Release su GitHub e installa in background le nuove versioni firmate, poi riavvia |
 
 ---
@@ -274,6 +294,7 @@ Dopo la prima installazione l'app **si aggiorna da sola**: all'avvio verifica se
 - NDJSON / JSON Lines viene **rilevato automaticamente** (da qualsiasi origine, incolla compreso) — ogni riga diventa un elemento dell'array radice
 - Oppure **incolla il JSON** dagli appunti (`Cmd+V` / `Ctrl+V`)
 - Oppure seleziona dalla lista dei **file recenti** (icona orologio)
+- Apri una **seconda finestra** per vedere due file affiancati — il pulsante **New window** o `⌘/Ctrl+N` (ogni finestra è del tutto indipendente)
 
 ### Navigare l'albero
 
@@ -284,6 +305,7 @@ Dopo la prima installazione l'app **si aggiorna da sola**: all'avvio verifica se
 | Comprimere un nodo | `←` o `Invio` |
 | Mostrare il pannello dettagli | `Spazio` |
 | Aggiungere / togliere dalla selezione multipla | `Cmd`/`Ctrl` + click |
+| Annulla / ripristina modifica | `⌘/Ctrl+Z` / `⇧⌘/Ctrl+Z` (o `Ctrl+Y`) |
 | Prima / ultima riga | `Home` / `End` |
 
 ### Cercare
@@ -291,7 +313,7 @@ Dopo la prima installazione l'app **si aggiorna da sola**: all'avvio verifica se
 | Azione | Scorciatoia |
 |---|---|
 | Focalizzare la barra di ricerca | `Cmd+F` / `Ctrl+F` |
-| Risultato successivo | `Invio` |
+| Risultato successivo | `Invio` (o pulsante →) |
 | Risultato precedente | pulsante ← |
 | Attivare regex | pulsante `.*` nella barra |
 | Cancellare la ricerca | `Escape` |
@@ -305,14 +327,26 @@ La regex è case-insensitive; un pattern non valido mostra un bordo rosso mentre
 
 - Apri il **pannello dettagli** di un nodo (`Spazio`, "Show details", o "Edit value…" dal menu contestuale).
 - Clicca la **matita** accanto al valore per modificare qualsiasi nodo — una foglia *o* un intero oggetto/array (il suo JSON viene precompilato); digita un qualsiasi valore JSON e premi `⌘/Ctrl+Invio` per salvare, `Esc` per annullare. La matita accanto alla chiave rinomina un membro di oggetto.
-- **Elimina** un nodo e tutto il suo sottoalbero dal menu contestuale (con conferma). Non è annullabile se non ricaricando il file — le modifiche finiscono su disco solo quando fai **Salva**.
+- **Elimina** un nodo e tutto il suo sottoalbero dal menu contestuale (con conferma). Cambiato idea? **Annulla** (`⌘/Ctrl+Z`) inverte qualunque modifica — valore, chiave, aggiunta, eliminazione, anche un'eliminazione multipla in un solo passo — e **Ripristina** (`⇧⌘/Ctrl+Z` o `Ctrl+Y`) la ri-applica; i pulsanti in toolbar fanno lo stesso. Le modifiche finiscono su disco solo quando fai **Salva**.
 - Un **pallino** sul pulsante **Salva** segnala modifiche non salvate. Usa **Salva** per riscrivere il file aperto, o **Salva con nome…** per scegliere un nuovo percorso (usato anche per il JSON incollato). Il salvataggio avviene in streaming su disco.
 - ⚠️ Il salvataggio riformatta il file (pretty-print, indentazione di 2 spazi).
 
 ### Aspetto
 
-- **Tema** — cicla **chiaro → scuro → sistema** con il pulsante sole/luna/monitor nella toolbar. "Sistema" segue l'OS in tempo reale; la scelta viene ricordata.
-- **Liquid glow** — attiva/disattiva il bagliore del vetro reattivo al cursore con il pulsante **💧 goccia**. Attivo di default e ricordato tra le sessioni.
+Tutto è nel **menu Aspetto** — il pulsante tavolozza all'estrema destra della toolbar. Ogni scelta viene ricordata tra le sessioni.
+
+- **Tema** (linguaggio grafico) — otto stili:
+  - **Liquid Glass** — il desktop reale si vede, sfocato, attraverso la finestra (default).
+  - **Glass** — vetro smerigliato su uno sfondo interno all'app.
+  - **Material 3 Expressive** — superfici tonali opache con ombre di elevazione.
+  - **Fluent** — acrylic/mica di Windows 11, neutro, con bordo "reveal" al cursore.
+  - **Adwaita** — look GNOME piatto e neutro.
+  - **Terminal** — fosforo su nero, monospace, sempre scuro.
+  - **Pixel Art** — retro 8-bit: angoli netti, bordi solidi, ombre offset.
+  - **Paper** — superficie di lettura calda e tranquilla (seppia caldo in modalità scura).
+- **Colore** — cinque palette (**water · forest · sunset · orchid · graphite**) ricolorano l'accento e la sintassi su ogni tema (Terminal tinge anche il fosforo di quel colore).
+- **Modalità** — **chiaro · scuro · sistema**; "Sistema" segue l'OS in tempo reale. (Terminal è sempre scuro.)
+- **Accessibilità** — **Riduci movimento ed effetti** disattiva animazioni e bagliore del cursore.
 
 ### Menu contestuale (tasto destro)
 
